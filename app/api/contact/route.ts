@@ -43,8 +43,9 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         // Until a domain is verified in Resend, only the onboarding sender works.
+        // `||` (not `??`) so an empty env var also falls back to the default.
         from:
-          process.env.CONTACT_FROM_EMAIL ??
+          process.env.CONTACT_FROM_EMAIL ||
           "King Mauri Honey <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
