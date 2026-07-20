@@ -3,19 +3,29 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { type, name, email, businessName, message } = body as {
-      type: "general" | "wholesale";
-      name: string;
-      email: string;
-      businessName?: string;
-      message: string;
-    };
+    const { type, name, email, businessName, message, website, elapsedMs } =
+      body as {
+        type: "general" | "wholesale";
+        name: string;
+        email: string;
+        businessName?: string;
+        message: string;
+        website?: string;
+        elapsedMs?: number;
+      };
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: "Name, email, and message are required." },
         { status: 400 }
       );
+    }
+
+    // Spam guards: a filled honeypot, or a submission faster than any human
+    // could type (or missing the timing field entirely), gets a fake success
+    // so bots don't learn they were filtered.
+    if (website || typeof elapsedMs !== "number" || elapsedMs < 3000) {
+      return NextResponse.json({ ok: true });
     }
 
     const apiKey = process.env.RESEND_API_KEY;

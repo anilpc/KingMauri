@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function ContactForm({
   type = "general",
@@ -10,6 +10,7 @@ export default function ContactForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
+  const renderedAt = useRef(Date.now());
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,6 +31,8 @@ export default function ContactForm({
           email: data.email,
           businessName: data.businessName,
           message: data.message,
+          website: data.website,
+          elapsedMs: Date.now() - renderedAt.current,
         }),
       });
       if (!res.ok) throw new Error("Request failed");
@@ -53,6 +56,18 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot: invisible to humans; bots that fill it are discarded server-side */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor={`${type}-website`}>Website</label>
+        <input
+          id={`${type}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       {type === "wholesale" && (
         <div>
           <label className="text-xs uppercase tracking-widest2 text-ink/60">
