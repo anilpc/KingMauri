@@ -28,6 +28,12 @@ export default function Footer() {
         <div>
           <p className="eyebrow text-gold-light">Get in Touch</p>
           <p className="mt-4 text-sm text-ivory/80">San Ramon, California</p>
+          <a
+            href="mailto:contact@kingmauri.com"
+            className="mt-2 inline-block text-sm text-ivory/80 hover:text-gold-light"
+          >
+            contact@kingmauri.com
+          </a>
           <Link
             href="/contact"
             className="mt-4 inline-block text-sm uppercase tracking-widest2 text-gold-light hover:text-ivory"

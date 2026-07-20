@@ -17,6 +17,12 @@ export default function ContactPage() {
             you soon.
           </p>
           <p className="mt-6 text-sm text-ink/60">San Ramon, California</p>
+          <a
+            href="mailto:contact@kingmauri.com"
+            className="mt-2 inline-block text-sm text-gold-dark hover:underline"
+          >
+            contact@kingmauri.com
+          </a>
         </div>
 
         <ContactForm type="general" />
