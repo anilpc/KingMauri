@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabaseServiceClient } from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,16 +18,46 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const supabase = getSupabaseServiceClient();
-    const { error } = await supabase.from("contact_submissions").insert({
-      type: type ?? "general",
-      name,
-      email,
-      business_name: businessName ?? null,
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.CONTACT_TO_EMAIL;
+    if (!apiKey || !to) {
+      throw new Error(
+        "Email env vars are not set. Add RESEND_API_KEY and CONTACT_TO_EMAIL."
+      );
+    }
+
+    const isWholesale = type === "wholesale";
+    const lines = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      ...(isWholesale ? [`Business: ${businessName ?? "(not given)"}`] : []),
+      "",
       message,
+    ];
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        // Until a domain is verified in Resend, only the onboarding sender works.
+        from:
+          process.env.CONTACT_FROM_EMAIL ??
+          "King Mauri Honey <onboarding@resend.dev>",
+        to: [to],
+        reply_to: email,
+        subject: isWholesale
+          ? `Wholesale inquiry from ${businessName ?? name}`
+          : `Contact form message from ${name}`,
+        text: lines.join("\n"),
+      }),
     });
 
-    if (error) throw error;
+    if (!res.ok) {
+      throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
