@@ -6,30 +6,31 @@ export type Product = {
   description: string;
 };
 
-// Placeholder catalog — replace with real products, pricing, and photography.
+// One honey, three sizes — pure backyard-harvested honey from our hives in
+// San Ramon, CA. Unpasteurized, and free from additives and preservatives.
 export const products: Product[] = [
   {
-    slug: "wildflower-raw-honey",
-    name: "Wildflower Raw Honey",
-    size: "8 oz jar",
-    price: "$16",
+    slug: "pure-raw-honey-8oz",
+    name: "Pure Raw Honey",
+    size: "8 fl oz jar",
+    price: "$12",
     description:
-      "Our signature harvest — raw and unfiltered, drawn from backyard hives foraging across San Ramon's wildflower bloom. Light, floral, and gently golden.",
+      "Our backyard harvest in its classic size — raw, unpasteurized, and free from additives and preservatives. Perfect for the tea drawer or as a thoughtful gift.",
   },
   {
-    slug: "sage-blossom-honey",
-    name: "Sage Blossom Honey",
-    size: "8 oz jar",
+    slug: "pure-raw-honey-16oz",
+    name: "Pure Raw Honey",
+    size: "16 fl oz jar",
     price: "$18",
     description:
-      "A rare single-source harvest with a delicate, buttery sweetness. Limited quantities each season.",
+      "The everyday jar for honey lovers — straight from our hives in San Ramon, unpasteurized and 100% pure. Nothing added, nothing taken away.",
   },
   {
-    slug: "royal-gift-set",
-    name: "The Royal Gift Set",
-    size: "Two 4 oz jars, gift-boxed",
-    price: "$32",
+    slug: "pure-raw-honey-32oz",
+    name: "Pure Raw Honey",
+    size: "32 fl oz jar",
+    price: "$30",
     description:
-      "Our honey presented in a gold-foiled keepsake box — designed for gifting, thank-yous, and celebrations.",
+      "Our largest jar, for households that go through honey the way we do. Raw and unprocessed to preserve its natural goodness.",
   },
 ];

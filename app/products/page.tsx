@@ -26,9 +26,15 @@ export default function ProductsPage() {
           ))}
         </div>
 
-        <div className="mt-20 border border-gold/30 bg-parchment/40 p-10 text-center">
+        <p className="mx-auto mt-12 max-w-xl text-center text-sm leading-relaxed text-ink/60">
+          Honey crystallization is natural and a sign of purity. Return it to
+          liquid by placing the jar in warm water or sunlight and stirring
+          gently.
+        </p>
+
+        <div className="mt-16 border border-gold/30 bg-parchment/40 p-10 text-center">
           <p className="font-serif text-2xl text-ink">
-            Currently available at farmers markets and by direct order.
+            Pickup in San Ramon, or ask about local delivery.
           </p>
           <p className="mx-auto mt-3 max-w-lg text-sm text-ink/70">
             As a California Cottage Food Operation, we sell directly —
