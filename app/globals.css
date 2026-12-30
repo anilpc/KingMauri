@@ -22,8 +22,11 @@ body {
   @apply inline-flex items-center justify-center rounded-sm bg-ink px-7 py-3 text-sm uppercase tracking-widest2 text-ivory transition-colors hover:bg-gold-dark;
 }
 
-.btn-secondary {
-  @apply inline-flex items-center justify-center rounded-sm border border-ink px-7 py-3 text-sm uppercase tracking-widest2 text-ink transition-colors hover:border-gold-dark hover:text-gold-dark;
+/* In the components layer so an element's own colour classes can override it. */
+@layer components {
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-sm border border-ink px-7 py-3 text-sm uppercase tracking-widest2 text-ink transition-colors hover:border-gold-dark hover:text-gold-dark;
+  }
 }
 
 .divider-gold {
